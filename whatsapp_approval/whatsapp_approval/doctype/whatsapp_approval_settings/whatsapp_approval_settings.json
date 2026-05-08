@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2024-01-01 00:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_meta_api",
+  "phone_number_id",
+  "access_token",
+  "webhook_verify_token",
+  "col_break1",
+  "business_account_id",
+  "api_version",
+  "section_templates",
+  "sales_invoice_template",
+  "quotation_template",
+  "purchase_order_template",
+  "section_approvers",
+  "approver_role",
+  "fallback_approver_mobile"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_meta_api",
+   "fieldtype": "Section Break",
+   "label": "Meta WhatsApp Cloud API"
+  },
+  {
+   "fieldname": "phone_number_id",
+   "fieldtype": "Data",
+   "label": "Phone Number ID",
+   "reqd": 1,
+   "description": "From Meta Developer Portal > WhatsApp > API Setup"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "Permanent Access Token",
+   "reqd": 1,
+   "description": "System User token from Meta Business Suite"
+  },
+  {
+   "fieldname": "webhook_verify_token",
+   "fieldtype": "Data",
+   "label": "Webhook Verify Token",
+   "reqd": 1,
+   "description": "Any random string — must match what you set in Meta Developer Portal"
+  },
+  {
+   "fieldname": "col_break1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "business_account_id",
+   "fieldtype": "Data",
+   "label": "Business Account ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "api_version",
+   "fieldtype": "Data",
+   "label": "API Version",
+   "default": "v19.0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_templates",
+   "fieldtype": "Section Break",
+   "label": "Approved Meta Templates (one per doctype)"
+  },
+  {
+   "fieldname": "sales_invoice_template",
+   "fieldtype": "Data",
+   "label": "Sales Invoice Template Name",
+   "description": "Approved template name in Meta. Must have buttons: approve_si, reject_si"
+  },
+  {
+   "fieldname": "quotation_template",
+   "fieldtype": "Data",
+   "label": "Quotation Template Name"
+  },
+  {
+   "fieldname": "purchase_order_template",
+   "fieldtype": "Data",
+   "label": "Purchase Order Template Name"
+  },
+  {
+   "fieldname": "section_approvers",
+   "fieldtype": "Section Break",
+   "label": "Approver Configuration"
+  },
+  {
+   "fieldname": "approver_role",
+   "fieldtype": "Link",
+   "options": "Role",
+   "label": "Approver Role",
+   "description": "Users with this role will receive WhatsApp approval requests"
+  },
+  {
+   "fieldname": "fallback_approver_mobile",
+   "fieldtype": "Data",
+   "label": "Fallback Approver Mobile",
+   "description": "Used if no mobile found on approver user. Format: +91XXXXXXXXXX"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00",
+ "modified_by": "Administrator",
+ "module": "WhatsApp Approval",
+ "name": "WhatsApp Approval Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
